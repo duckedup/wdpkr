@@ -79,6 +79,14 @@ fresh path (or delete the existing directory first). Vectors from different
 models aren't comparable anyway.
 :::
 
+:::caution[Upgrading from wdpkr 0.14 or earlier]
+Releases after 0.14 use a newer nidus that **reads** existing stores as-is — no
+re-index needed. But its first write to a store records log entries that older
+nidus can't decode, so from then on **wdpkr 0.14 and earlier can no longer open
+that store**. If you need to switch between old and new wdpkr builds, copy the
+store directory first, or give each build its own `store.nidus.path`.
+:::
+
 ## Switching backends
 
 Re-index after changing the store — the new backend starts empty:

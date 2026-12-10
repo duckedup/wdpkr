@@ -474,11 +474,7 @@ fn to_record(doc: &VectorDocument) -> Record {
     if let Some(ts) = doc.last_used_at {
         attrs.insert("last_used_at".into(), Value::Int(ts));
     }
-    Record {
-        id: doc.id.clone(),
-        vector: Some(doc.vector.clone()),
-        attrs,
-    }
+    Record::new(doc.id.clone(), doc.vector.clone(), attrs)
 }
 
 fn record_to_doc(r: Record) -> VectorDocument {

@@ -61,13 +61,17 @@ vendor wdpkr cleanly.
   the store wraps one `Nidus` in `Arc<Mutex<_>>` and runs every method inside
   `spawn_blocking`, locking only inside the closure (never across `.await`). Each
   mutating op `flush()`es so a reopened directory sees the data.
-- **On-disk format stays v1.** nidus ≥ 0.60 has a format-version-2 manifest, but v2
-  is only written by `Nidus::set_open_profile` / `nidus configure`, which wdpkr never
-  calls — it opens with `open_dir` and takes the built-in defaults. So a wdpkr-written
-  store stays v1-readable and older wdpkr builds keep opening it (verified against a
-  0.43-written store: read back, searched, and re-opened by 0.43 after a 0.65
-  write+flush). If wdpkr ever starts recording an open profile, that becomes a one-way
-  upgrade and needs a release note.
+- **Store compatibility: forward yes, backward no (since nidus 0.105).** nidus 0.105
+  reads stores written by older nidus (verified: a 0.65-written store reads back
+  records + meta). But every vector upsert now logs `Op::UpsertVectors` (variant 10,
+  added for named vectors) even for a single default vector, and nidus 0.65 only
+  decodes variants < 9 — so after the new wdpkr's first write, wdpkr ≤ 0.14
+  (nidus 0.65) fails to open the store with `log corruption: bincode decode failed`.
+  This is documented as a one-way upgrade in `docs/.../guides/storage.md`. Any future
+  nidus bump must be round-trip tested the same way (old-write → new-read, then
+  new-write → old-read) and the docs updated if compatibility changes. The manifest
+  moved too: nidus 0.105 writes manifest format v3 (it lifts v1/v2 on read), so
+  "wdpkr never calls `set_open_profile`" no longer keeps the store old-readable.
 - **Tests.** The conversion helpers (`to_record`/`record_to_doc`/meta map) are pure
   Rust and Miri-safe. The store tests use a tokio runtime (reactor FFI) so they
   carry `#[cfg_attr(miri, ignore)]` — nidus itself is pure Rust.
