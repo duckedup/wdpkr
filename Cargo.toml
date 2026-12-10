@@ -2,7 +2,7 @@
 name = "wdpkr"
 version = "0.14.0"
 edition = "2024"
-rust-version = "1.96"
+rust-version = "1.100"
 description = "Codebase search via vector retrieval over LLM-generated summaries, exposed as a CLI for AI coding agents."
 repository = "https://github.com/duckedup/wdpkr"
 license = "MIT"
@@ -24,7 +24,7 @@ anyhow = "1"
 async-trait = "0.1"
 clap = { version = "4", features = ["derive"] }
 dirs = "6"
-nidus = "0.65"
+nidus = "0.105"
 owo-colors = { version = "4", features = ["supports-colors"] }
 reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
 serde = { version = "1", features = ["derive"] }

@@ -62,7 +62,7 @@ just release       # optimized release build
 just run <args>    # run from source (e.g. `just run search "query"`)
 ```
 
-Rust 1.96+ required (pinned via `rust-toolchain.toml`). Edition 2024.
+Rust 1.100+ required (pinned via `rust-toolchain.toml`). Edition 2024.
 
 ### Miri (Undefined Behavior Checker)
 
